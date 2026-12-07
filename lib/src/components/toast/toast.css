@@ -1,0 +1,12 @@
+.toast-overlay {
+    position: relative;
+}
+
+.toast-content {
+    position: fixed;
+    width: fit-content;
+    height: fit-content;
+    z-index: 50;
+    bottom: 25px;
+    left: 70vb;
+}

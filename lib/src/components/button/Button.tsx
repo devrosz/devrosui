@@ -10,7 +10,7 @@ type ButtonProps = React.ComponentPropsWithoutRef<'button'> & {
   className?: string,
   variant?: "primary" | "secondary" | "tertiary" | "danger",
   disabled?: boolean,
-  onClick?: () => void,
+  onClick?: any,
   children: string | JSX.Element | (string | JSX.Element)[]
 }
 

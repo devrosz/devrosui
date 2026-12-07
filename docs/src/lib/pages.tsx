@@ -35,12 +35,13 @@ export const docsPages: DocsPagesObj = {
         {title: "LoadingBar", path: "/docs/components/loadingBar", isNew: true},
         {title: "panel", path: "/docs/components/panel"},
         {title: "popup", path: "/docs/components/popup"},
-        {title: "select", path: "/docs/components/select, isUpdated: true"},
+        {title: "select", path: "/docs/components/select", isUpdated: true},
         {title: "skeleton", path: "/docs/components/skeleton"},
         {title: "slider", path: "/docs/components/slider"},
         {title: "spinner", path: "/docs/components/spinner", isNew: true},
         {title: "switch", path: "/docs/components/switch", isUpdated: true},
         {title: "tabs", path: "/docs/components/tabs", isUpdated: true},
+        {title: "toast", path: "/docs/components/toast", isNew: true}
     ]
 }
 
