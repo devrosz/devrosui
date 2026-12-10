@@ -6,8 +6,10 @@ import { Toast, Button } from "@devrosui/react"
 import { FaCheck } from "react-icons/fa6"
 import "./toastexample.css"
 
+type Position = "bottom-left" | "bottom" | "bottom-right" | "top-left" | "top" | "top-right"
+
 // Wrapper of the Toast component with a predefined child.
-export default function ToastExample(): JSX.Element {
+export default function ToastExample({position}: {position: Position}): JSX.Element {
     const [open, setOpen] = React.useState<boolean>(false)
 
     // Shows toast
@@ -23,7 +25,7 @@ export default function ToastExample(): JSX.Element {
     return (
         <div className="toast-example-container">
             <Button onClick={toggleOpen}>Show toast</Button>
-            <Toast isOpen={open} toggleClose={toggleClose}>
+            <Toast isOpen={open} toggleClose={toggleClose} activeTime={null} position={position}>
                 <div className="toast-example">
                     <FaCheck />
                     <div>

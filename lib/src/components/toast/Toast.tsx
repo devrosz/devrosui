@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { JSX } from "react"
+import { JSX, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import "./toast.css"
 
@@ -37,15 +37,44 @@ export default function Toast({
         }
     }, [isOpen])
 
+    const isLeft = position.includes("left")
+    const isRight = position.includes("right")
+    const isBottom = position.includes("bottom")
+    const isTop = !isBottom
+
     return (
-        <section className="toast-overlay">
+        <section className="toast-overlay" 
+            style={
+                !isLeft && !isRight 
+                ? {justifyContent: "center"} 
+                : {}
+            }
+        >
             <AnimatePresence>
                 {isOpen ? (   
                     <motion.div 
                         className="toast-content"
-                        initial={{opacity: 0, y: 50}}
-                        animate={{opacity: 1, y: 0}}
-                        exit={{opacity: 0, y: 50}}
+                        style={{
+                            bottom: isBottom ? "25px" : "auto",
+                            top: isTop ? "25px" : "auto",
+                            left: isLeft && !isRight ? "25px" : "auto",
+                            right: !isLeft && isRight ? "25px" : "auto"
+                        }}
+                        initial={{
+                            opacity: 0,
+                            x: isLeft ? -50 : isRight ? 50 : 0,
+                            y: isTop && !isLeft && !isRight? -50 : isBottom && !isLeft && !isRight ? 50 : 0
+                        }}
+                        animate={{
+                            opacity: 1,
+                            x: 0,
+                            y: 0
+                        }}
+                        exit={{
+                            opacity: 0,
+                            x: isLeft ? -50 : isRight ? 50 : 0,
+                            y: isTop && !isLeft && !isRight ? -50 : isBottom && !isLeft && !isRight ? 50 : 0
+                        }}
                     >
                         {children}
                     </motion.div>

@@ -63,8 +63,8 @@ export default function MyComponent() {
     ## Toast
     Wrapper for a container that you want to display as a toast.
 
-   <OutputContainer>
-        <ToastExample />
+   <OutputContainer height="20rem">
+        <ToastExample position="bottom" />
     </OutputContainer>
    
    <h3 id="import">Import</h3>
@@ -80,7 +80,16 @@ export default function MyComponent() {
 
     <h3 id="variants">Variants</h3>
 
-    <h4 id="necessary">Necessary cookies only</h4>
+    <h4 id="position">Position</h4>
+
+    <OutputContainer height="20rem">
+        <ToastExample position="bottom-left" />
+        <ToastExample position="bottom" />
+        <ToastExample position="bottom-right" />
+        <ToastExample position="top-left" />
+        <ToastExample position="top" />
+        <ToastExample position="top-right" />
+    </OutputContainer>
    
     <h3 id="props">Props</h3>
 
