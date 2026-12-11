@@ -8,8 +8,18 @@ import "./toastexample.css"
 
 type Position = "bottom-left" | "bottom" | "bottom-right" | "top-left" | "top" | "top-right"
 
+type ToastExampleProps = {
+    position?: Position,
+    duration?: number | null,
+    children: string
+}
+
 // Wrapper of the Toast component with a predefined child.
-export default function ToastExample({position}: {position: Position}): JSX.Element {
+export default function ToastExample({
+    position = "bottom",
+    duration = 3,
+    children
+}: ToastExampleProps): JSX.Element {
     const [open, setOpen] = React.useState<boolean>(false)
 
     // Shows toast
@@ -24,8 +34,8 @@ export default function ToastExample({position}: {position: Position}): JSX.Elem
     
     return (
         <div className="toast-example-container">
-            <Button onClick={toggleOpen}>Show toast</Button>
-            <Toast isOpen={open} toggleClose={toggleClose} activeTime={null} position={position}>
+            <Button onClick={toggleOpen}>{children}</Button>
+            <Toast isOpen={open} toggleClose={toggleClose} duration={duration} position={position}>
                 <div className="toast-example">
                     <FaCheck />
                     <div>

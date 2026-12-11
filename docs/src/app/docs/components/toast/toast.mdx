@@ -22,13 +22,13 @@ export const headers = [
         level: 0
     },
     {
-        id: "placement",
-        title: "Placement",
+        id: "position",
+        title: "Position",
         level: 1
     },
     {
-        id: "timer",
-        title: "Timer",
+        id: "duration",
+        title: "Duration",
         level: 1
     },
     {
@@ -61,10 +61,10 @@ export default function MyComponent() {
 <div className="docs-page-content">
     <BreadCrumbs />
     ## Toast
-    Wrapper for a container that you want to display as a toast.
+    Wrapper for a container that you want to let float on the screen for a certain duration.
 
    <OutputContainer height="20rem">
-        <ToastExample position="bottom" />
+        <ToastExample position="bottom">Show toast</ToastExample>
     </OutputContainer>
    
    <h3 id="import">Import</h3>
@@ -83,24 +83,104 @@ export default function MyComponent() {
     <h4 id="position">Position</h4>
 
     <OutputContainer height="20rem">
-        <ToastExample position="bottom-left" />
-        <ToastExample position="bottom" />
-        <ToastExample position="bottom-right" />
-        <ToastExample position="top-left" />
-        <ToastExample position="top" />
-        <ToastExample position="top-right" />
+        <div 
+            style={{
+                display: "flex",
+                justifyContent: "space-evenly",
+                alignItems: "center",
+                gap: "1rem"
+            }}
+        >
+            <ToastExample position="bottom-left">Bottom left</ToastExample>
+            <ToastExample position="bottom">Bottom</ToastExample>
+            <ToastExample position="bottom-right">Bottom right</ToastExample>
+            <ToastExample position="top-left">Top left</ToastExample>
+            <ToastExample position="top">Top</ToastExample>
+            <ToastExample position="top-right">Top right</ToastExample>  
+        </div>
     </OutputContainer>
+
+    <CodeBlock 
+        langHighlight="jsx"
+        langDisplay="JSX"
+        code={`
+            <Toast position="bottom-left">
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="bottom">
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="bottom-right">
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="top-left">
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="top">
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="top-right">
+                <ToastContent /> // your own content
+            </Toast>
+        `}
+    />
+
+    <h4 id="duration">Duration</h4>
+
+    <OutputContainer height="20rem">
+        <div 
+            style={{
+                display: "flex",
+                justifyContent: "space-evenly",
+                alignItems: "center",
+                gap: "1rem"
+            }}
+        >
+            <ToastExample position="bottom-left">
+                3s duration
+            </ToastExample>
+            <ToastExample position="bottom" duration={5}>
+                5s duration
+            </ToastExample>
+            <ToastExample position="bottom-right" duration={null}>
+                No auto dismiss
+            </ToastExample> 
+        </div>
+    </OutputContainer>
+
+    <CodeBlock 
+        langHighlight="jsx"
+        langDisplay="JSX"
+        code={`
+            <Toast position="bottom-left" duration={3}>
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="bottom" duration={5}>
+                <ToastContent /> // your own content
+            </Toast>
+
+             <Toast position="bottom-right" duration={null}>
+                <ToastContent /> // your own content
+            </Toast>
+        `}
+    />
    
     <h3 id="props">Props</h3>
 
     <div className="docs-page-table-container">
         | Prop | Type | Default | Description |
         | :--- | :--- | :------ | :---------- |
-        | ```onNecessary``` | ```() => Promise<void> \| void``` | - | Callback function for necessary cookies only. |
-        | ```onAcceptAll``` | ```() => Promise<void> \| void``` | - | Callback function for all cookies. |
-        | ```allowChoice``` | ```boolean``` | ```true``` | True if analytical cookies are present, false otherwise. |
-        | ```position``` | ```"fixed" \| "relative"``` | ```"fixed"``` | Position of the popup. |
-        | ```children*``` | ```ReactNode``` | - | Paragraph text inside the cookie disclaimer. |
+        | ```isOpen*``` | ```boolean``` | - | State that tells whether the toast must be displayed or not. |
+        | ```toggleClose*``` | ```() => void``` | - | Callback function to flip the open state to false. |
+        | ```position``` | ```"bottom-left" \| "bottom" \| "bottom-right" \| "top-left" \| "top" \| "top-right"``` | ```"bottom"``` | Position of the toast. |
+        | ```duration``` | ```number \| null``` | ```3``` | Time in seconds until toast automatically disappears. |
+        | ```children*``` | ```JSX``` | - | Container that needs to be displayed as a toast. |
     </div>
 
     <h6>*: mandatory props</h6>
@@ -108,11 +188,7 @@ export default function MyComponent() {
     <div className="docs-page-explore">
         <div className="docs-page-explore-link">
             <h6>Previous</h6>
-            <ArrowLink path="/docs/components/calendar" direction="left">Calendar</ArrowLink>
-        </div>
-        <div className="docs-page-explore-link">
-            <h6>Next</h6>
-            <ArrowLink path="/docs/components/datepicker" direction="right">DatePicker</ArrowLink>
+            <ArrowLink path="/docs/components/tabs" direction="left">Tabs</ArrowLink>
         </div>
     </div>
 </div>
