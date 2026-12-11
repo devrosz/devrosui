@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { JSX, useRef } from "react"
+import { JSX } from "react"
 import { motion, AnimatePresence } from "motion/react"
 import "./toast.css"
 
