@@ -1,5 +1,6 @@
 .home-page {
     max-width: 1000px;
+    scroll-margin-top: 50px;
 }
 
 .home-page > * {

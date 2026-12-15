@@ -17,7 +17,7 @@ type CookieConsentProps = {
     onAcceptAll?: () => Promise<void> | void,
     allowChoice?: boolean,
     position?: "fixed" | "relative",
-    children: React.ReactNode
+    children: string
 }
 
 // Component that renders a disclaimer of cookies that are being used on a website.

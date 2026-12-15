@@ -21,6 +21,7 @@ export default function TableOfContents({headers}: TableOfContentsProps) {
     const activeId = useHeaderObserver(
         headers.map((header: TableOfContentsItem) => header.id)
     )
+
     return (
         <nav className="toc-docspage">
             <div className="toc-docspage-content">

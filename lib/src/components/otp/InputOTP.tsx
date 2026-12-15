@@ -243,7 +243,7 @@ function Slot({index}: SlotProps) {
     // Move focus to this slot.
     React.useEffect(() => {
         if (enabledIndex === index && inputRef && inputRef.current) {
-            inputRef.current.focus()
+            inputRef.current.focus({preventScroll: true})
         }
     }, [value, enabledIndex])
 
