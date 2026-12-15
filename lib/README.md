@@ -128,3 +128,8 @@ when rendering ```<Accordion.Item>``` inside the ```.map``` method.
 ### v2.2.9
 - added loading spinner component.
 - added a loading bar component.
+
+### v2.3.9
+- added the ```<Toast>``` component.
+- made ```onClick``` typing for ```<Button>``` less strict.
+- fixed visual bugs on documentation site.

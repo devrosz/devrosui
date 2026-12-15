@@ -21,6 +21,8 @@ export default function useHeaderObserver(ids: string[]) {
                 if (entry.isIntersecting) {
                     setActiveId(id)
                 }
+            }, {
+                rootMargin: "50px 0px 0px 0px"
             })
 
             observer.observe(element)

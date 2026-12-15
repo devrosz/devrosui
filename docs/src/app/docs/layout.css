@@ -17,8 +17,26 @@
 }
 
 .docs-nav {
+    height: 80%;
     position: fixed;
+    padding-right: 6px;
+}
+
+.docs-nav:hover {
     overflow-y: auto;
+}
+
+.docs-nav::-webkit-scrollbar {
+    background-color: transparent;
+    width: 6px;
+}
+
+.docs-nav::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+}
+
+.docs-nav::-webkit-scrollbar-thumb {
+    background-color: var(--button-secondary-hover);
 }
 
 .docs-nav ul {
